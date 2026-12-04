@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% set is_edit = buku is not none and buku.id_buku %}
+{% set judul = 'Edit buku' if is_edit else 'Tambah buku' %}
+{% set id_buku = buku.id_buku if is_edit else form.get('id_buku', '') %}
+{% set judul_buku = form.get('judul', '') %}
+{% set pengarang = form.get('pengarang', '') %}
+{% set penerbit = form.get('penerbit') or '' %}
+{% set tahun_terbit = form.get('tahun_terbit') if form.get('tahun_terbit') is not none else '' %}
+{% set stok = form.get('stok', '') %}
+
+{% block title %}{{ judul }}{% endblock %}
+
+{% block content %}
+  <h1 class="h3 mb-3">{{ judul }}</h1>
+
+  {% include "_errors.html" %}
+
+  <form
+    method="post"
+    novalidate
+    class="needs-validation"
+    action="{{ url_for('buku.edit', id_buku=id_buku) if is_edit else url_for('buku.tambah') }}"
+  >
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="id_buku">ID buku</label>
+        <input
+          class="form-control"
+          id="id_buku"
+          name="id_buku"
+          value="{{ id_buku }}"
+          {% if not is_edit %}required pattern="B[0-9]{3}"{% endif %}
+          {% if is_edit %}readonly{% endif %}
+          placeholder="B001"
+        >
+        <div class="form-text">Format Bxxx, contoh B001.{% if is_edit %} ID tidak dapat diubah.{% endif %}</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="stok">Stok</label>
+        <input
+          class="form-control"
+          id="stok"
+          name="stok"
+          type="number"
+          min="0"
+          step="1"
+          value="{{ stok }}"
+          required
+        >
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="judul">Judul</label>
+        <input class="form-control" id="judul" name="judul" value="{{ judul_buku }}" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="pengarang">Pengarang</label>
+        <input class="form-control" id="pengarang" name="pengarang" value="{{ pengarang }}" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="penerbit">Penerbit</label>
+        <input class="form-control" id="penerbit" name="penerbit" value="{{ penerbit }}">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="tahun_terbit">Tahun terbit</label>
+        <input
+          class="form-control"
+          id="tahun_terbit"
+          name="tahun_terbit"
+          type="number"
+          min="1900"
+          max="2100"
+          step="1"
+          value="{{ tahun_terbit }}"
+        >
+      </div>
+    </div>
+
+    <div class="mt-3 d-flex gap-2">
+      <button class="btn btn-primary" type="submit">{{ 'Simpan perubahan' if is_edit else 'Simpan buku' }}</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('buku.index') }}">Batal</a>
+    </div>
+  </form>
+{% endblock %}

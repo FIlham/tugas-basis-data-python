@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Catat peminjaman{% endblock %}
+
+{% block content %}
+  <h1 class="h3 mb-3">Catat peminjaman</h1>
+
+  {% include "_errors.html" %}
+
+  <form
+    method="post"
+    novalidate
+    class="needs-validation"
+    action="{{ url_for('peminjaman.tambah') }}"
+  >
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="id_anggota">Anggota</label>
+        <select class="form-select" id="id_anggota" name="id_anggota" required>
+          <option value="" {% if not form.get('id_anggota') %}selected{% endif %}>Pilih anggota</option>
+          {% for item in anggota %}
+            <option
+              value="{{ item.id_anggota }}"
+              {% if form.get('id_anggota') == item.id_anggota %}selected{% endif %}
+            >{{ item.id_anggota }} - {{ item.nama }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="id_buku">Buku</label>
+        <select class="form-select" id="id_buku" name="id_buku" required>
+          <option value="" {% if not form.get('id_buku') %}selected{% endif %}>Pilih buku</option>
+          {% for item in buku %}
+            <option
+              value="{{ item.id_buku }}"
+              {% if form.get('id_buku') == item.id_buku %}selected{% endif %}
+            >{{ item.id_buku }} - {{ item.judul }} (stok {{ item.stok }})</option>
+          {% endfor %}
+        </select>
+        <div class="form-text">Hanya buku dengan stok lebih dari 0.</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="tgl_pinjam">Tanggal pinjam</label>
+        <input
+          class="form-control"
+          id="tgl_pinjam"
+          name="tgl_pinjam"
+          type="date"
+          value="{{ form.get('tgl_pinjam', today) }}"
+          max="{{ today }}"
+          required
+        >
+      </div>
+    </div>
+
+    <div class="mt-3 d-flex gap-2">
+      <button class="btn btn-primary" type="submit">Simpan peminjaman</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('peminjaman.index') }}">Batal</a>
+    </div>
+  </form>
+{% endblock %}
