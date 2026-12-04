@@ -2,9 +2,9 @@
 
 ## Biodata
 
-- Nama: (isi nanti)
-- Kelas: (isi nanti)
-- NIM: (isi nanti)
+- Nama: Marsheila Helsa Savera
+- Kelas: 2026E
+- NIM: 20691397159
 
 Sistem informasi perpustakaan Flask + PyMySQL + Jinja2. CRUD **Buku**, **Peminjaman**, SQL langsung, MySQL/MariaDB InnoDB. Anggota CRUD di luar scope; anggota hanya dari tabel `anggota`.
 
